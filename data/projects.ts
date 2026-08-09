@@ -19,7 +19,7 @@ export const projects = [
       "Gemini API"
     ],
 
-    github: "https://github.com/YOUR_USERNAME/ai-pdf-summarizer",
+    github: "https://github.com/Aswathi-m7/ai-pdf-summarizer",
 
     demo: "https://ai-pdf-summarizer-rosy.vercel.app"
   },
@@ -44,7 +44,7 @@ export const projects = [
       "Tailwind CSS"
     ],
 
-    github: "https://github.com/YOUR_USERNAME/portfolio-website",
+    github: "https://github.com/Aswathi-m7/portfolio-website",
 
     demo: "#"
   },

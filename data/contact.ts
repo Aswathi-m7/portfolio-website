@@ -1,10 +1,7 @@
 export const contact = {
-  email: "your.email@example.com",
+  email: "aswathimoweri@gmail.com",
   location: "Kerala, India",
-
-  github: "https://github.com/YOUR_USERNAME",
-
-  linkedin: "https://linkedin.com/in/YOUR_USERNAME",
-
-  resume: "/resume.pdf"
+  github: "https://github.com/Aswathi-m7",
+  linkedin: "https://linkedin.com/in/aswathim7",
+  resume: "/resume.pdf",
 };

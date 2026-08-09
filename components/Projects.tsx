@@ -5,13 +5,22 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="min-h-screen px-6 py-20 lg:px-20"
+      className="mx-auto max-w-7xl px-6 py-24 sm:px-8 lg:px-12"
     >
-      <h2 className="mb-16 text-center text-4xl font-bold">
-        Projects
-      </h2>
+      {/* Heading */}
+      <div className="mb-16 text-center">
+        <h2 className="text-4xl font-bold text-gray-900 dark:text-white">
+          Projects
+        </h2>
 
-      <div className="grid gap-8 md:grid-cols-2">
+        <p className="mt-4 text-lg text-gray-600 dark:text-gray-400">
+          A collection of projects showcasing my skills in AI,
+          Full Stack Development and Software Engineering.
+        </p>
+      </div>
+
+      {/* Projects Grid */}
+      <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
         {projects.map((project) => (
           <ProjectCard
             key={project.id}
@@ -38,97 +47,113 @@ type Project = {
 type ProjectCardProps = {
   project: Project;
 };
-
 function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <div className="overflow-hidden rounded-2xl border bg-white shadow-md transition duration-300 hover:-translate-y-2 hover:shadow-2xl">
+    <div className="group overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
 
-      <Image
-        src={project.image}
-        alt={project.title}
-        width={700}
-        height={400}
-        className="h-56 w-full object-cover"
-      />
+      {/* Image */}
+      <div className="overflow-hidden">
+        <Image
+          src={project.image}
+          alt={project.title}
+          width={700}
+          height={450}
+          className="h-44 w-full object-cover transition-transform duration-500 group-hover:scale-105"
+        />
+      </div>
 
-      <div className="p-6">
+      <div className="p-5">
 
+        {/* Featured */}
         {project.featured && (
-          <span className="rounded-full bg-yellow-100 px-3 py-1 text-sm font-semibold text-yellow-700">
+          <span className="rounded-full bg-yellow-100 px-3 py-1 text-xs font-semibold text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300">
             ⭐ Featured
           </span>
         )}
 
-        <h3 className="mt-4 text-2xl font-bold">
+        {/* Title */}
+        <h3 className="mt-4 text-xl font-bold text-gray-900 dark:text-white">
           {project.title}
         </h3>
 
-        <p className="mt-4 text-gray-600">
-          {project.description}
-        </p>
+        {/* Status */}
+        <div className="mt-3">
+          <StatusBadge status={project.status} />
+        </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {project.technologies.map((tech) => (
+        {/* Technologies */}
+        <div className="mt-4 flex flex-wrap gap-2">
+          {project.technologies.slice(0, 3).map((tech) => (
             <span
               key={tech}
-              className="rounded-full bg-gray-100 px-3 py-1 text-sm"
+              className="rounded-full border border-gray-300 bg-gray-100 px-3 py-1 text-xs font-medium text-gray-700 dark:border-zinc-600 dark:bg-zinc-800 dark:text-gray-300"
             >
               {tech}
             </span>
           ))}
         </div>
 
-        <div className="mt-6">
-          <StatusBadge status={project.status} />
-        </div>
+        {/* Expand on Hover */}
+        <div className="max-h-0 overflow-hidden opacity-0 transition-all duration-500 group-hover:mt-5 group-hover:max-h-64 group-hover:opacity-100">
 
-        <div className="mt-8 flex gap-4">
+          <p className="text-sm leading-6 text-gray-600 dark:text-gray-400">
+            {project.description}
+          </p>
 
-          <a
-            href={project.github}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg bg-black px-4 py-2 text-white transition hover:bg-gray-800"
-          >
-            GitHub
-          </a>
+          <div className="mt-6 flex gap-3">
 
-          <a
-            href={project.demo}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="rounded-lg border px-4 py-2 transition hover:bg-black hover:text-white"
-          >
-            Live Demo
-          </a>
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-black px-4 py-2 text-sm text-white transition hover:scale-105 hover:bg-gray-800 dark:bg-white dark:text-black dark:hover:bg-gray-200"
+            >
+              GitHub
+            </a>
 
+            <a
+              href={project.demo}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-blue-600 px-4 py-2 text-sm text-white transition hover:scale-105 hover:bg-blue-700"
+            >
+              Live Demo
+            </a>
+
+          </div>
         </div>
 
       </div>
-
     </div>
   );
 }
 
-function StatusBadge({ status }: { status: string }) {
-
+function StatusBadge({
+  status,
+}: {
+  status: string;
+}) {
   let color = "";
 
-  if (status === "Completed") {
-    color = "bg-green-100 text-green-700";
-  }
+  switch (status) {
+    case "Completed":
+      color =
+        "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300";
+      break;
 
-  else if (status === "Ongoing") {
-    color = "bg-yellow-100 text-yellow-700";
-  }
+    case "Ongoing":
+      color =
+        "bg-yellow-100 text-yellow-700 dark:bg-yellow-900 dark:text-yellow-300";
+      break;
 
-  else {
-    color = "bg-blue-100 text-blue-700";
+    default:
+      color =
+        "bg-blue-100 text-blue-700 dark:bg-blue-900 dark:text-blue-300";
   }
 
   return (
     <span
-      className={`rounded-full px-3 py-1 text-sm font-medium ${color}`}
+      className={`rounded-full px-3 py-1 text-xs font-medium ${color}`}
     >
       {status}
     </span>
