@@ -34,6 +34,7 @@ type Certification = {
   title: string;
   issuer: string;
   category: string;
+  date: string;
   link: string;
 };
 
@@ -55,9 +56,15 @@ function CertificationCard({
           {certificate.title}
         </h3>
 
-        <p className="mt-3 text-gray-600 dark:text-gray-400">
-          {certificate.issuer}
-        </p>
+        <div className="mt-3">
+  <p className="font-medium text-gray-700 dark:text-gray-300">
+    {certificate.issuer}
+  </p>
+
+  <p className="mt-1 text-sm text-gray-500 dark:text-gray-400">
+    {certificate.date}
+  </p>
+</div>
       </div>
 
       <a

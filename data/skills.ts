@@ -3,6 +3,7 @@ export const skills = {
     "Python",
     "Java",
     "JavaScript",
+    "TypeScript",
     "C"
   ],
 
@@ -22,7 +23,8 @@ export const skills = {
 
   database: [
     "PostgreSQL",
-    "MySQL"
+    "MySQL",
+    "MongoDB"
   ],
 
   ai: [
